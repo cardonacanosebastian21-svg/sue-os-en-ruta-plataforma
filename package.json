@@ -1,0 +1,17 @@
+{
+  "name": "suenos-en-ruta-plataforma",
+  "version": "1.0.0",
+  "description": "Sueños en Ruta — El Algoritmo del Territorio. API y frontend web (Nodo Santa Bárbara, Suroeste Antioqueño).",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["vocacion", "veeduria", "antioquia", "santa-barbara"],
+  "license": "UNLICENSED",
+  "private": true
+}

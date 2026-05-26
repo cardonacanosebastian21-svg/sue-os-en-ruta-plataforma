@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RPG vocacional SPOC — Travesía gamificada del suroeste antioqueño." />
+  <title>Travesía del Territorio | Sueños en Ruta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/juego.css" />
+</head>
+<body class="game-body">
+  <a class="skip-link" href="#game-main">Ir al juego</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <div id="modal-level" class="game-modal" hidden>
+    <div class="game-modal-box level-up-box">
+      <p class="level-up-tag">¡Subiste de nivel!</p>
+      <p class="level-up-num" id="level-up-num">2</p>
+      <p class="level-up-title" id="level-up-title">Aprendiz vocacional</p>
+      <button type="button" class="btn btn-primary" id="btn-level-ok">Continuar aventura</button>
+    </div>
+  </div>
+
+  <header class="game-header">
+    <div class="wrap game-header-inner">
+      <a href="/" class="game-back">← Plataforma</a>
+      <div class="game-brand">
+        <span class="brand-mark" aria-hidden="true">◇</span>
+        <div>
+          <p class="brand-kicker">RPG · Orientación SPOC</p>
+          <h1 class="game-title">Travesía del Territorio</h1>
+        </div>
+      </div>
+      <div class="game-hud" id="game-hud" hidden>
+        <div class="hud-avatar" id="hud-avatar" aria-hidden="true">🌱</div>
+        <div class="hud-item">
+          <span class="hud-label">Héroe/a</span>
+          <strong id="hud-alias">—</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Nivel</span>
+          <strong id="hud-nivel">1</strong>
+        </div>
+        <div class="hud-item hud-xp">
+          <span class="hud-label">XP</span>
+          <strong id="hud-xp">0</strong>
+          <div class="xp-bar"><span id="hud-xp-fill"></span></div>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Medallas</span>
+          <strong id="hud-medallas">0</strong>
+        </div>
+        <div class="hud-hearts" id="hud-hearts" aria-label="Inspiración restante"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="game-main" class="game-main">
+    <section class="game-screen is-active" id="screen-intro" data-screen="intro">
+      <div class="wrap game-panel intro-panel">
+        <p class="eyebrow">Juego de rol · SPOC</p>
+        <h2>El Algoritmo del Territorio te espera</h2>
+        <p class="intro-lede">
+          No es una encuesta: es una <strong>aventura por el suroeste antioqueño</strong>.
+          Elige tu avatar, recorre misiones con NPCs, supera minijuegos y desbloquea medallas,
+          XP y tu mapa vocacional final.
+        </p>
+        <ul class="intro-features">
+          <li><span>⚔</span> 5 misiones con mecánicas distintas</li>
+          <li><span>🏅</span> Medallas, niveles y cofres de ruta</li>
+          <li><span>🗺</span> Perfil SPOC al completar la travesía</li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-start">Comenzar aventura</button>
+      </div>
+    </section>
+
+    <section class="game-screen" id="screen-perfil" data-screen="perfil" hidden>
+      <div class="wrap game-panel">
+        <p class="eyebrow">Creación de personaje</p>
+        <h2>Elige tu héroe del territorio</h2>
+        <form id="form-jugador" class="game-form">
+          <fieldset class="avatar-grid" id="avatar-grid">
+            <legend class="sr-only">Avatar</legend>
+          </fieldset>
+          <label>
+            Nombre de héroe/a
+            <input name="alias" required maxlength="40" placeholder="ej. Guardián del río" />
+          </label>
+          <div class="row-2">
+            <label>
+              Municipio
+              <select name="municipio" required id="select-municipio">
+                <option value="">Municipio</option>
+              </select>
+            </label>
+            <label>
+              Zona
+              <select name="zona" required>
+                <option value="">Zona</option>
+                <option value="rural">Rural / vereda</option>
+                <option value="urbano">Urbano</option>
+                <option value="mixto">Mixto</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">Entrar al mapa</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="game-screen" id="screen-mapa" data-screen="mapa" hidden>
+      <div class="wrap">
+        <p class="eyebrow">Mapa del suroeste</p>
+        <h2 class="section-title">Tu ruta por el territorio</h2>
+        <p class="lede mapa-lede" id="mapa-narrativa">Camina nodo a nodo. Cada misión desbloquea la siguiente.</p>
+
+        <div class="mapa-world">
+          <div class="mapa-player" id="mapa-player" aria-hidden="true">🧭</div>
+          <div class="mapa-container">
+            <svg class="mapa-svg" viewBox="0 0 800 380" aria-hidden="true">
+              <path class="mapa-ruta" id="mapa-path-progress" d="M 60 190 L 200 120 L 340 200 L 480 100 L 620 180 L 740 150" fill="none" />
+              <path class="mapa-ruta-bg" d="M 60 190 L 200 120 L 340 200 L 480 100 L 620 180 L 740 150" fill="none" />
+            </svg>
+            <div class="mapa-nodos" id="mapa-nodos"></div>
+          </div>
+        </div>
+
+        <div class="medallas-tray" id="medallas-tray"></div>
+
+        <div class="mapa-actions">
+          <p id="mapa-status" class="muted">Toca un nodo brillante para la misión.</p>
+          <button type="button" class="btn btn-secondary btn-lg" id="btn-ver-resultado" disabled>
+            🏆 Ver trofeo vocacional
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-screen" id="screen-mision" data-screen="mision" hidden>
+      <div class="wrap mision-layout">
+        <aside class="dialogue-box" id="dialogue-box">
+          <div class="dialogue-npc">
+            <span class="dialogue-avatar" id="dialogue-avatar">👤</span>
+            <div>
+              <p class="dialogue-name" id="dialogue-name">NPC</p>
+              <p class="dialogue-lugar" id="dialogue-lugar">—</p>
+            </div>
+          </div>
+          <p class="dialogue-text" id="dialogue-text"></p>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-dialogue-next">Continuar ▶</button>
+        </aside>
+
+        <div class="game-panel mision-panel">
+          <div class="mision-head">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-volver-mapa">← Mapa</button>
+            <div>
+              <p class="eyebrow" id="mision-dimension-label">Misión</p>
+              <h2 id="mision-titulo">—</h2>
+            </div>
+            <div class="mision-timer" id="mision-timer" hidden>
+              <span id="timer-val">8</span>s
+            </div>
+          </div>
+          <div class="mision-progress">
+            <span id="mision-contador">Ronda 1 / 3</span>
+            <div class="mision-bar"><span id="mision-bar-fill"></span></div>
+          </div>
+          <div id="game-arena" class="game-arena"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-screen" id="screen-resultado" data-screen="resultado" hidden>
+      <div class="wrap">
+        <div class="victory-banner">
+          <p class="victory-tag">¡Travesía completada!</p>
+          <h2 class="section-title">Trofeo vocacional SPOC</h2>
+        </div>
+
+        <div class="resultado-grid">
+          <article class="resultado-card resultado-perfil">
+            <h3>Clase vocacional</h3>
+            <p class="perfil-tipo" id="res-tipo">—</p>
+            <p class="muted" id="res-secundario"></p>
+            <div class="res-stats">
+              <p><strong id="res-xp">0</strong> XP total</p>
+              <p><strong id="res-nivel">1</strong> · <span id="res-nivel-titulo">—</span></p>
+            </div>
+            <div class="radar-wrap">
+              <canvas id="radar-chart" width="280" height="280" aria-label="Perfil vocacional"></canvas>
+            </div>
+          </article>
+
+          <article class="resultado-card">
+            <h3>Medallas ganadas</h3>
+            <div id="res-medallas" class="medallas-grid"></div>
+          </article>
+
+          <article class="resultado-card">
+            <h3>Rutas desbloqueadas</h3>
+            <div id="res-rutas"></div>
+          </article>
+
+          <article class="resultado-card resultado-plan">
+            <h3>Plan de 3 misiones reales</h3>
+            <ol id="res-plan" class="plan-list"></ol>
+          </article>
+
+          <article class="resultado-card">
+            <h3>Guardar en el Nodo</h3>
+            <button type="button" class="btn btn-primary" id="btn-guardar-partida">💾 Guardar partida</button>
+            <p id="save-feedback" class="feedback" role="status"></p>
+            <button type="button" class="btn btn-ghost" id="btn-reiniciar">Nueva aventura</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer game-footer">
+    <div class="wrap footer-inner">
+      <p class="muted small">Juego formativo SPOC · Sueños en Ruta · Nodo Santa Bárbara</p>
+    </div>
+  </footer>
+
+  <script src="/js/juego.js" type="module"></script>
+</body>
+</html>

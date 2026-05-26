@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sueños en Ruta — El Algoritmo del Territorio. Ingeniería de oportunidades gamificada. Nodo Santa Bárbara, Suroeste Antioqueño." />
+  <title>Sueños en Ruta | El Algoritmo del Territorio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◇</span>
+        <div>
+          <p class="brand-kicker">Nodo de creación · Santa Bárbara, Antioquia</p>
+          <h1 class="brand-title">Sueños en Ruta</h1>
+          <p class="brand-sub">El Algoritmo del Territorio</p>
+        </div>
+      </div>
+      <p class="slogan">Trazando tu futuro, blindando tu territorio.</p>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Principal">
+    <div class="wrap nav-inner">
+      <a href="/juego.html" class="nav-cta">🎮 Jugar SPOC</a>
+      <a href="#pilares">Pilares</a>
+      <a href="#herramientas">Herramientas</a>
+      <a href="#api-demo">API en vivo</a>
+      <a href="#legal">Marco legal</a>
+    </div>
+  </nav>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Plataforma · Suroeste Antioqueño</p>
+          <h2>Ingeniería de oportunidades gamificada</h2>
+          <p>
+            El juego convierte la orientación vocacional en una travesía interactiva inspirada en el
+            <strong>suroeste de Antioquia</strong>: el éxito del jugador se conecta con el bienestar colectivo
+            y la transparencia en su comunidad.
+          </p>
+          <ul class="hero-tags">
+            <li>Simbiosis rural-urbana</li>
+            <li>Veeduría juvenil</li>
+            <li>Datos con propósito</li>
+          </ul>
+          <p class="hero-cta-wrap">
+            <a href="/juego.html" class="btn btn-primary">🎮 Jugar travesía SPOC</a>
+          </p>
+        </div>
+        <aside class="hero-card" aria-labelledby="estado-api-titulo">
+          <h3 id="estado-api-titulo">Estado del servidor</h3>
+          <p id="health-msg" class="muted">Comprobando API…</p>
+          <dl class="health-dl" id="health-dl" hidden></dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="pilares" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Diseño del juego</p>
+        <h2 class="section-title">Los dos pilares operativos</h2>
+        <div class="cards" id="pilares-cards">
+          <p class="muted">Cargando misiones desde <code>/api/misiones</code>…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="herramientas" class="section section-alt">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Control social</p>
+          <h2 class="section-title">Herramientas de organización</h2>
+          <p class="lede">
+            Organizarse y observar, documentar con trazabilidad, exigir información y actuar
+            <strong>dentro de la ley</strong>. Publicar hallazgos de forma responsable y con lenguaje respetuoso.
+          </p>
+        </div>
+        <ul class="checklist">
+          <li>Propósito claro: ¿qué problema territorial observamos?</li>
+          <li>Reglas de convivencia y verificación de hechos</li>
+          <li>Reconstrucción: qué pasó, cuándo y qué evidencia existe</li>
+          <li>Impacto real: insumos técnicos para CTP y alcaldías aliadas</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="api-demo" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Integración técnica</p>
+        <h2 class="section-title">Demostración GET / POST</h2>
+        <p class="lede">
+          Perfiles (Puente Vocacional) y reportes ciudadanos (Escudo). Los datos de esta demo viven en memoria en el servidor; reiniciar el proceso los borra.
+        </p>
+
+        <div class="grid-forms">
+          <form id="form-perfil" class="panel">
+            <h3>Crear perfil (POST <code>/api/perfiles</code>)</h3>
+            <label>
+              Alias del jugador
+              <input name="alias" required maxlength="80" placeholder="ej. Tejedora del río" />
+            </label>
+            <label>
+              Municipio
+              <input name="municipio" maxlength="80" placeholder="Santa Bárbara" />
+            </label>
+            <label>
+              Vereda (opcional)
+              <input name="vereda" maxlength="120" placeholder="Nombre de la vereda" />
+            </label>
+            <button type="submit" class="btn btn-primary">Registrar perfil</button>
+            <p id="perfil-feedback" class="feedback" role="status"></p>
+          </form>
+
+          <form id="form-reporte" class="panel">
+            <h3>Reporte en red (POST <code>/api/reportes</code>)</h3>
+            <label>
+              Título
+              <input name="titulo" required maxlength="200" placeholder="Breve descripción del hallazgo" />
+            </label>
+            <label>
+              Tipo
+              <select name="tipo">
+                <option value="obra_escolar">Obra escolar / infraestructura educativa</option>
+                <option value="conectividad">Conectividad rural</option>
+                <option value="otro">Otro</option>
+              </select>
+            </label>
+            <label>
+              Municipio
+              <input name="municipio" maxlength="80" required placeholder="Donde ocurre el hecho" />
+            </label>
+            <label>
+              Latitud / Longitud (opcional)
+              <div class="row-2">
+                <input name="lat" inputmode="decimal" placeholder="ej. 5.874" />
+                <input name="lng" inputmode="decimal" placeholder="ej. -75.567" />
+              </div>
+            </label>
+            <label>
+              Descripción (hechos verificables)
+              <textarea name="descripcion" rows="4" maxlength="2000" required placeholder="Qué se observa, desde cuándo, referencias públicas si las hay."></textarea>
+            </label>
+            <label>
+              Nota sobre evidencia (sin subir archivos en esta demo)
+              <input name="evidenciaNota" maxlength="500" placeholder="ej. Fotos archivadas según protocolo interno" />
+            </label>
+            <button type="submit" class="btn btn-secondary">Enviar reporte</button>
+            <p id="reporte-feedback" class="feedback" role="status"></p>
+          </form>
+        </div>
+
+        <div class="panel panel-wide">
+          <div class="panel-head">
+            <h3>Listados (GET)</h3>
+            <button type="button" class="btn btn-ghost" id="btn-refresh">Actualizar listas</button>
+          </div>
+          <div class="lists">
+            <div>
+              <h4>Perfiles</h4>
+              <pre id="lista-perfiles" class="json-out">[]</pre>
+            </div>
+            <div>
+              <h4>Reportes</h4>
+              <pre id="lista-reportes" class="json-out">[]</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="legal" class="section section-alt">
+      <div class="wrap">
+        <p class="eyebrow">Gobernanza</p>
+        <h2 class="section-title">Marco legal y límites</h2>
+        <p class="lede">
+          La plataforma educa en transparencia y participación; los equipos deben alinear flujos de datos personales,
+          veeduría y radicación con asesoría jurídica y los estatutos de la organización.
+        </p>
+        <ul class="legal-list" id="legal-list">
+          <li class="muted">Referencias legales disponibles vía API en <code>/api/misiones</code>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark footer-mark" aria-hidden="true">◇</span>
+        <div>
+          <p class="footer-title">Sueños en Ruta</p>
+          <p class="muted small">Suroeste antioqueño · Nodo Santa Bárbara</p>
+        </div>
+      </div>
+      <p class="footer-disclaimer muted small">Demo técnica. No sustituye asesoría legal ni radicación oficial.</p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js" type="module"></script>
+</body>
+</html>
