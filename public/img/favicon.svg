@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Logo icono Sueños en Ruta">
+  <defs>
+    <style>
+      .bg { fill: #1f5d36; }
+      .stroke { fill: none; stroke: #d4af37; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect class="bg" width="256" height="256" rx="36" ry="36" />
+  <g transform="translate(128,100) scale(0.6)">
+    <path class="stroke" d="M-54,-4 C-26,-36 0,-58 34,-56 C68,-54 88,-28 82,2 C76,24 56,36 34,40 C10,44 -20,38 -40,22 C-62,6 -86,-4 -54,-4 Z"/>
+    <path class="stroke" d="M-36,-4 C-16,-22 2,-34 22,-32 C42,-30 54,-16 50,2 C46,14 34,24 18,26 C2,28 -16,24 -24,14 C-32,4 -40,0 -36,-4 Z"/>
+  </g>
+</svg>

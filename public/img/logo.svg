@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Logo Sueños en Ruta">
+  <defs>
+    <style>
+      .bg { fill: #1f5d36; }
+      .accent { fill: #d4af37; }
+      .stroke { fill: none; stroke: #d4af37; stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+      .title { fill: #d4af37; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 80px; text-anchor: middle; letter-spacing: 0.06em; }
+      .subtitle { fill: #d4af37; font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 72px; text-anchor: middle; letter-spacing: 0.06em; }
+    </style>
+  </defs>
+  <rect class="bg" width="600" height="600" rx="36" ry="36"/>
+  <g transform="translate(300,196)">
+    <path class="stroke" d="M-82,-4 C-42,-56 6,-90 58,-86 C110,-82 142,-36 132,14 C124,48 94,70 56,78 C18,86 -24,78 -56,54 C-90,30 -124,-4 -82,-4 Z"/>
+    <path class="stroke" d="M-56,-8 C-24,-36 8,-54 34,-50 C60,-46 76,-24 70,3 C64,23 44,40 18,44 C-8,48 -42,36 -50,12 C-58,-12 -68,-16 -56,-8 Z"/>
+    <path class="stroke" d="M-26,-4 C-10,-18 6,-26 18,-24 C30,-22 38,-14 36,-2 C34,8 28,16 18,18 C8,20 -4,18 -12,12 C-20,6 -30,0 -26,-4 Z"/>
+  </g>
+  <text class="title" x="300" y="400">SUEÑOS</text>
+  <text class="subtitle" x="300" y="480">EN RUTA</text>
+</svg>
