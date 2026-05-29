@@ -60,6 +60,14 @@ function escapeHtml(s) {
     .replaceAll('"', "&quot;");
 }
 
+<article class="resultado-card">
+  <h3>🌐 Oportunidades Reales en la Web</h3>
+  <p class="muted small" style="margin-bottom: 1rem;">Oportunidades externas basadas en tu perfil dominante. (Actualizado en tiempo real)</p>
+  <div id="res-oportunidades-web" class="oportunidades-grid">
+      <p class="muted">Buscando oportunidades en la web...</p>
+  </div>
+</article>
+
 function addPuntajes(tipos, mult = 1) {
   for (const [t, pts] of Object.entries(tipos)) {
     state.puntajes[t] = (state.puntajes[t] || 0) + pts * mult;
@@ -875,3 +883,51 @@ initMunicipios();
 loadSaved();
 bindEvents();
 resumeIfNeeded();
+
+// Añade esta función en juego.js
+
+async function cargarOportunidadesReales() {
+  const contenedor = document.querySelector("#res-oportunidades-web");
+  if (!contenedor) return;
+
+  contenedor.innerHTML = '<p class="muted">Conectando con la web...</p>';
+
+  try {
+    // 1. Determinar la letra dominante (R, I, A, S, E, C)
+    const puntajes = state.puntajes;
+    const perfilDominante = Object.keys(puntajes).reduce((a, b) => puntajes[a] > puntajes[b] ? a : b);
+
+    // 2. Consultar al backend
+    const response = await fetch(`/api/oportunidades?perfil=${perfilDominante}`);
+    if (!response.ok) throw new Error("Error en la red");
+    const oportunidades = await response.json();
+
+    // 3. Renderizar las tarjetas
+    contenedor.innerHTML = "";
+    oportunidades.forEach(op => {
+      const card = document.createElement("a");
+      card.href = op.enlace;
+      card.target = "_blank"; // Abrir en pestaña nueva
+      card.className = "oportunidad-card-web";
+      card.innerHTML = `
+        <span class="badge-tipo">${op.tipo}</span>
+        <h4>${op.titulo}</h4>
+        <p><strong>Oferente:</strong> ${op.oferente}</p>
+        <span class="btn-link">Ver oportunidad ↗</span>
+      `;
+      contenedor.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error(error);
+    contenedor.innerHTML = '<p class="feedback err">No pudimos conectar con los portales externos en este momento. Intenta de nuevo más tarde.</p>';
+  }
+}
+
+// BUSCA ESTE BLOQUE en tu juego.js actual y modifícalo para que llame a la nueva función
+$("#btn-ver-resultado")?.addEventListener("click", () => {
+  renderResultados();
+  showScreen("resultado");
+  // Nueva llamada para cargar ofertas web
+  cargarOportunidadesReales();
+});

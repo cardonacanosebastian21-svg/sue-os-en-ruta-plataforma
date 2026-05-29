@@ -1138,3 +1138,75 @@
   justify-content: center;
   text-align: center;
 }
+
+/* --- Oportunidades en la Web --- */
+.oportunidades-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+@media (min-width: 600px) {
+  .oportunidades-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+.oportunidad-card-web {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: var(--space-md);
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.oportunidad-card-web:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-muted);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.1); /* Brillo dorado suave */
+}
+
+.badge-tipo {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 0.2em 0.6em;
+  border-radius: 4px;
+  margin-bottom: var(--space-sm);
+  letter-spacing: 0.05em;
+}
+
+.oportunidad-card-web h4 {
+  margin: 0 0 var(--space-xs) 0;
+  font-family: "Fraunces", serif;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.oportunidad-card-web p {
+  margin: 0 0 var(--space-md) 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  flex-grow: 1;
+}
+
+.btn-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.oportunidad-card-web:hover .btn-link {
+  color: var(--accent);
+}

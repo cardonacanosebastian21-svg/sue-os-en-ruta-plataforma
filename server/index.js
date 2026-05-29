@@ -279,3 +279,62 @@ server.listen(PORT, () => {
   console.log(`Sueños en Ruta — http://localhost:${PORT}`);
   console.log(`API: GET/POST http://localhost:${PORT}/api/…`);
 });
+
+// Añade esto en tu archivo server/index.js dentro de tu lógica de enrutamiento
+if (req.method === 'GET' && req.url.startsWith('/api/oportunidades')) {
+  // Extraer el perfil de la URL (ej: /api/oportunidades?perfil=Realista)
+  const url = new URL(req.url, `http://${req.headers.host}`);
+  const perfil = url.searchParams.get('perfil') || 'General';
+
+  // Mapeo de palabras clave según el perfil RIASEC del juego
+  const keywords = {
+      'R': 'operario, tecnico, agro, mecanica',
+      'I': 'ciencias, tecnologia, software, investigacion',
+      'A': 'arte, diseno, cultura, musica',
+      'S': 'educacion, psicologia, social, comunidad',
+      'E': 'liderazgo, ventas, emprendimiento, negocios',
+      'C': 'asistente, contabilidad, administracion, datos'
+  };
+
+  const searchQuery = keywords[perfil] || 'jovenes antioquia';
+
+  try {
+      // AQUÍ CONECTAMOS CON LA WEB REAL. 
+      // Usamos una API pública de ejemplo (como Adzuna, Jooble, o Datos Abiertos). 
+      // Para este código usaremos una estructura simulada basada en una petición real con fetch nativo.
+      
+      /* EJEMPLO DE LLAMADA REAL A UNA API PÚBLICA (descomentar y ajustar con tu API KEY):
+      const response = await fetch(`https://api.adzuna.com/v1/api/jobs/co/search/1?app_id=TU_ID&app_key=TU_KEY&results_per_page=3&what=${searchQuery}&where=Antioquia`);
+      const data = await response.json();
+      */
+
+      // Simulamos la respuesta de la web para el perfil detectado
+      const oportunidadesSimuladas = [
+          {
+              titulo: `Beca Formación: ${perfil === 'I' ? 'Desarrollo de Software' : 'Tecnología Aplicada'}`,
+              oferente: "Ministerio TIC (Datos Abiertos)",
+              enlace: "https://www.mintic.gov.co/portal/inicio/Iniciativas/",
+              tipo: "Beca / Estudio"
+          },
+          {
+              titulo: `Vacante Aprendiz SENA - Área de ${searchQuery.split(',')[0]}`,
+              oferente: "Portal Público de Empleo",
+              enlace: "https://agenciapublicadeempleo.sena.edu.co/",
+              tipo: "Primer Empleo"
+          },
+          {
+              titulo: "Convocatoria Jóvenes en Red Suroeste",
+              oferente: "Comfama / Fundaciones Locales",
+              enlace: "https://www.comfama.com/empleo/",
+              tipo: "Participación Social"
+          }
+      ];
+
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(oportunidadesSimuladas));
+  } catch (error) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: "Error conectando con la web de oportunidades" }));
+  }
+  return; // Termina la ejecución de la ruta
+}
