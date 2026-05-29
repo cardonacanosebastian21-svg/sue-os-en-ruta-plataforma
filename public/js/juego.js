@@ -60,14 +60,6 @@ function escapeHtml(s) {
     .replaceAll('"', "&quot;");
 }
 
-<article class="resultado-card">
-  <h3>🌐 Oportunidades Reales en la Web</h3>
-  <p class="muted small" style="margin-bottom: 1rem;">Oportunidades externas basadas en tu perfil dominante. (Actualizado en tiempo real)</p>
-  <div id="res-oportunidades-web" class="oportunidades-grid">
-      <p class="muted">Buscando oportunidades en la web...</p>
-  </div>
-</article>
-
 function addPuntajes(tipos, mult = 1) {
   for (const [t, pts] of Object.entries(tipos)) {
     state.puntajes[t] = (state.puntajes[t] || 0) + pts * mult;

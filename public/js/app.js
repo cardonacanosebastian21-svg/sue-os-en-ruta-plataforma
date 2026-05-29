@@ -87,10 +87,37 @@ async function refreshListas() {
     fetchJson("/api/perfiles"),
     fetchJson("/api/reportes"),
   ]);
-  const preP = $("#lista-perfiles");
-  const preR = $("#lista-reportes");
-  if (preP) preP.textContent = JSON.stringify(perfiles, null, 2);
-  if (preR) preR.textContent = JSON.stringify(reportes, null, 2);
+  renderResumenPerfiles(perfiles);
+  renderResumenReportes(reportes);
+}
+
+function formatExampleText(item, fallback) {
+  if (!item) return fallback;
+  if (item.alias) {
+    return `${escapeHtml(item.alias)} · ${escapeHtml(item.municipio || "Santa Bárbara")}`;
+  }
+  if (item.titulo) {
+    return `${escapeHtml(item.titulo)} · ${escapeHtml(item.municipio || "Sin municipio")}`;
+  }
+  return fallback;
+}
+
+function renderResumenPerfiles(perfiles) {
+  const countEl = $("#perfil-count");
+  const lastEl = $("#perfil-ultimo");
+  const total = Number(perfiles?.total || (perfiles?.items?.length ?? 0));
+  const ultimo = perfiles?.items?.length ? perfiles.items[perfiles.items.length - 1] : null;
+  if (countEl) countEl.textContent = String(total);
+  if (lastEl) lastEl.textContent = formatExampleText(ultimo, "Sin perfiles aún");
+}
+
+function renderResumenReportes(reportes) {
+  const countEl = $("#reporte-count");
+  const lastEl = $("#reporte-ultimo");
+  const total = Number(reportes?.total || (reportes?.items?.length ?? 0));
+  const ultimo = reportes?.items?.length ? reportes.items[reportes.items.length - 1] : null;
+  if (countEl) countEl.textContent = String(total);
+  if (lastEl) lastEl.textContent = formatExampleText(ultimo, "Sin reportes aún");
 }
 
 function setFeedback(el, text, kind) {

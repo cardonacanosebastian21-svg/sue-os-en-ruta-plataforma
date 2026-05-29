@@ -162,18 +162,23 @@
 
         <div class="panel panel-wide">
           <div class="panel-head">
-            <h3>Listados (GET)</h3>
-            <button type="button" class="btn btn-ghost" id="btn-refresh">Actualizar listas</button>
+            <h3>Resumen del demo</h3>
+            <button type="button" class="btn btn-ghost" id="btn-refresh">Actualizar estado</button>
           </div>
-          <div class="lists">
-            <div>
-              <h4>Perfiles</h4>
-              <pre id="lista-perfiles" class="json-out">[]</pre>
-            </div>
-            <div>
-              <h4>Reportes</h4>
-              <pre id="lista-reportes" class="json-out">[]</pre>
-            </div>
+          <div class="summary-grid">
+            <article class="summary-card">
+              <h4>Perfiles registrados</h4>
+              <p class="summary-value" id="perfil-count">0</p>
+              <p class="summary-note">Último perfil: <span id="perfil-ultimo">N/A</span></p>
+            </article>
+            <article class="summary-card">
+              <h4>Reportes en red</h4>
+              <p class="summary-value" id="reporte-count">0</p>
+              <p class="summary-note">Último reporte: <span id="reporte-ultimo">N/A</span></p>
+            </article>
+          </div>
+          <div class="panel-note">
+            <p class="muted small">Esta demo no expone los datos completos de usuarios a la interfaz pública; aquí solo se muestran totales y ejemplos resumidos para proteger la privacidad y reforzar una presentación profesional.</p>
           </div>
         </div>
       </div>
