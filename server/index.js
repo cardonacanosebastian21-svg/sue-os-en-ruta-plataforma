@@ -31,6 +31,54 @@ const MIME = {
   ".png": "image/png",
 };
 
+async function fetchJsonExternal(url) {
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 7000);
+    const res = await fetch(url, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      signal: controller.signal,
+    });
+    clearTimeout(timeout);
+    if (!res.ok) {
+      return { error: `HTTP ${res.status}` };
+    }
+    return await res.json();
+  } catch (error) {
+    return { error: String(error?.message || error) };
+  }
+}
+
+function normalizeMuseJobs(data) {
+  const jobs = Array.isArray(data.results)
+    ? data.results
+    : Array.isArray(data.jobs)
+    ? data.jobs
+    : [];
+  return jobs.slice(0, 6).map((job) => ({
+    titulo: job.name || job.title || "Oferta laboral",
+    empresa: job.company?.name || job.company || "Empresa no especificada",
+    lugar:
+      Array.isArray(job.locations) && job.locations.length
+        ? job.locations.map((loc) => loc.name).filter(Boolean).join(", ")
+        : job.location || "Remoto / no especificado",
+    url: job.refs?.landing_page || job.refs?.landing_url || job.refs?.url || job.url || null,
+    fuente: "The Muse",
+  }));
+}
+
+function normalizeUniversities(data) {
+  const items = Array.isArray(data) ? data : Array.isArray(data.results) ? data.results : [];
+  return items.slice(0, 6).map((item) => ({
+    nombre: item.name || item.university_name || "Institución educativa",
+    tipo: item.alpha_two_code ? "Universidad" : "Programa educativo",
+    localidad: item.country || item.state_province || "Colombia",
+    url: Array.isArray(item.web_pages) ? item.web_pages[0] : item.website || null,
+    fuente: "Hipolabs Universidades",
+  }));
+}
+
 function json(res, status, body, headers = {}) {
   const data = JSON.stringify(body);
   res.writeHead(status, {
@@ -170,6 +218,76 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
+    if (pathname === "/api/ofertas" && req.method === "GET") {
+      const museUrl = "https://www.themuse.com/api/public/jobs?page=1&category=education";
+      const uniUrl = "https://universities.hipolabs.com/search?country=Colombia";
+
+      const [museData, uniData] = await Promise.all([
+        fetchJsonExternal(museUrl),
+        fetchJsonExternal(uniUrl),
+      ]);
+
+      const ofertasLaborales = museData.error ? [] : normalizeMuseJobs(museData);
+      const ofertasEducativas = uniData.error ? [] : normalizeUniversities(uniData);
+
+      const fuentes = [
+        {
+          nombre: "The Muse",
+          url: museUrl,
+          exito: !museData.error,
+          error: museData.error || null,
+        },
+        {
+          nombre: "Hipolabs Universidades",
+          url: uniUrl,
+          exito: !uniData.error,
+          error: uniData.error || null,
+        },
+      ];
+
+      if (!ofertasLaborales.length && !ofertasEducativas.length) {
+        return json(res, 200, {
+          timestamp: new Date().toISOString(),
+          fuentes,
+          ofertasLaborales: [
+            {
+              titulo: "Auxiliar administrativo",
+              empresa: "Nodo Santa Bárbara",
+              lugar: "Santa Bárbara / Remoto",
+              url: "/juego.html",
+            },
+            {
+              titulo: "Monitor educativo comunitario",
+              empresa: "Red de jóvenes",
+              lugar: "Suroeste Antioqueño",
+              url: "/juego.html",
+            },
+          ],
+          ofertasEducativas: [
+            {
+              nombre: "Curso de liderazgo juvenil",
+              tipo: "Taller acreditado",
+              localidad: "Santa Bárbara",
+              url: "/juego.html",
+            },
+            {
+              nombre: "Diplomado en gestión territorial",
+              tipo: "Programa virtual",
+              localidad: "Antioquia",
+              url: "/juego.html",
+            },
+          ],
+        });
+      }
+
+      return json(res, 200, {
+        timestamp: new Date().toISOString(),
+        fuentes,
+        ofertasLaborales,
+        ofertasEducativas,
+      });
+    }
+
     if (pathname === "/api/perfiles" && req.method === "GET") {
       return json(res, 200, { total: perfiles.length, items: perfiles });
     }
@@ -263,6 +381,52 @@ const server = http.createServer(async (req, res) => {
       };
       partidas.push(doc);
       return json(res, 201, doc);
+    }
+
+    if (pathname === "/api/oportunidades" && req.method === "GET") {
+      const municipio = url.searchParams.get("municipio") || "Santa Bárbara";
+      const perfiles = url.searchParams.get("perfiles"); // CSV: "R,I,A"
+      const perfilesArr = perfiles ? perfiles.split(",").map((p) => p.trim()) : [];
+
+      return json(res, 200, {
+        municipio,
+        perfilesRequeridos: perfilesArr,
+        mensaje:
+          "Oportunidades educativas reales del suroeste antioqueño, conectadas con SPOC. En producción: consumir desde CMS o base de datos de convenios.",
+        ejemplos: [
+          {
+            municipio: "Santa Bárbara",
+            perfiles: ["R", "I"],
+            titulo: "Técnico en Agronomía · SENA",
+            institucion: "Servicio Nacional de Aprendizaje",
+            tipo: "Técnico",
+            modalidad: "Presencial",
+            contacto: "convocatoria.sbarbara@sena.edu.co",
+            narrativa: "En el mismo territorio donde Maestro Elías teje sus saberes.",
+          },
+          {
+            municipio: "Santa Bárbara",
+            perfiles: ["S", "E"],
+            titulo: "Formación en Liderazgo Juvenil · Nodo Santa Bárbara",
+            institucion: "Corporación Nodo Santa Bárbara",
+            tipo: "Curso certificado",
+            modalidad: "Híbrida",
+            contacto: "nodo.sb@corporacion.org",
+            narrativa: "Únete a este colectivo transformador.",
+          },
+          {
+            municipio: "Santa Bárbara",
+            perfiles: ["I", "C"],
+            titulo: "Bootcamp Datos y Transparencia",
+            institucion: "Taller de Datos para Latinoamérica",
+            tipo: "Bootcamp online",
+            modalidad: "Virtual",
+            contacto: "formacion@tallerddatos.org",
+            narrativa: "Aprende a leer datos públicos y ser guardián de la transparencia.",
+          },
+        ],
+        nota: "Estructura de ejemplo. Implementar integración con fuente de oportunidades real (CMS, API de convenios, base de datos institucional).",
+      });
     }
 
     if (pathname.startsWith("/api/")) {

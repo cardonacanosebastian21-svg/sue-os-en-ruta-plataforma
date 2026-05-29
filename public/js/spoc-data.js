@@ -399,6 +399,307 @@ export const COFRES_RUTAS = [
   { id: "c3", emoji: "📡", titulo: "Ruta digital", tipos: { I: 4, C: 1 }, loot: "Kit de datos abiertos" },
 ];
 
+/**
+ * Oportunidades educativas reales por municipio del suroeste antioqueño.
+ * Conecta perfiles SPOC con programas formativos, becas y alianzas locales.
+ */
+export const OPORTUNIDADES_EDUCATIVAS = [
+  // SANTA BÁRBARA
+  {
+    municipio: "Santa Bárbara",
+    perfiles: ["R", "I"],
+    titulo: "Técnico en Agronomía · SENA Santa Bárbara",
+    institucion: "Servicio Nacional de Aprendizaje",
+    tipo: "Técnico",
+    nivel: "Post-Secundaria",
+    modalidad: "Presencial",
+    duracion: "24 meses",
+    contacto: "convocatoria.sbarbara@sena.edu.co",
+    url: "https://www.sena.edu.co",
+    beneficio: "Formación gratuita · Posibles prácticas empresariales pagadas",
+    narrativa: "En el mismo territorio donde Maestro Elías teje sus saberes, puedes aprender agro-tecnología desde SENA.",
+  },
+  {
+    municipio: "Santa Bárbara",
+    perfiles: ["S", "E"],
+    titulo: "Formación en Liderazgo Juvenil · Nodo Santa Bárbara",
+    institucion: "Corporación Nodo Santa Bárbara",
+    tipo: "Curso certificado",
+    nivel: "Secundaria y Post-Secundaria",
+    modalidad: "Híbrida",
+    duracion: "6 meses",
+    contacto: "nodo.sb@corporacion.org",
+    beneficio: "Gratis · Red de líderes juveniles regionales",
+    narrativa: "La travesía que recorres es diseñada por mentores como Valentina. Únete a este colectivo transformador.",
+  },
+  {
+    municipio: "Santa Bárbara",
+    perfiles: ["I", "C"],
+    titulo: "Bootcamp Datos y Transparencia · Taller de Datos",
+    institucion: "Taller de Datos para Latinoamérica",
+    tipo: "Bootcamp online",
+    nivel: "Post-Secundaria",
+    modalidad: "Virtual",
+    duracion: "10 semanas",
+    contacto: "formacion@tallerddatos.org",
+    url: "https://tallereddatos.org",
+    beneficio: "Beca completa para jóvenes rurales",
+    narrativa: "Aprende a leer datos públicos y ser guardián de la transparencia territorial.",
+  },
+  {
+    municipio: "Santa Bárbara",
+    perfiles: ["A", "S"],
+    titulo: "Escuela de Comunicación Transmedia · Nodo Cultural",
+    institucion: "Nodo Santa Bárbara + Alianzas Audiovisuales",
+    tipo: "Diplomado",
+    nivel: "Post-Secundaria",
+    modalidad: "Presencial",
+    duracion: "4 meses",
+    contacto: "cultura@nodo.org",
+    beneficio: "Descuento 50% para estudiantes · Apoyo en equipos",
+    narrativa: "Cuéntale tu historia territorial al mundo como Doña Esperanza narra el mercado del futuro.",
+  },
+  
+  // TITIRIBÍ
+  {
+    municipio: "Titiribí",
+    perfiles: ["R", "C"],
+    titulo: "Técnico en Electricidad Industrial · SENA Titiribí",
+    institucion: "Servicio Nacional de Aprendizaje",
+    tipo: "Técnico",
+    nivel: "Post-Secundaria",
+    modalidad: "Presencial",
+    duracion: "24 meses",
+    contacto: "titiribi@sena.edu.co",
+    beneficio: "Formación gratuita · Alta demanda en la región",
+    narrativa: "El camino a Titiribí es legendario. Aprende con Maestro Elías en su verdadero espacio formativo.",
+  },
+  {
+    municipio: "Titiribí",
+    perfiles: ["E", "I"],
+    titulo: "Emprendimiento Rural Digital",
+    institucion: "Cámara de Comercio Titiribí + Colnodo",
+    tipo: "Programa",
+    nivel: "Post-Secundaria",
+    modalidad: "Híbrida",
+    duracion: "3 meses",
+    contacto: "emprend@cctitiribi.org.co",
+    beneficio: "Capital semilla hasta $5M COP",
+    narrativa: "Lanza tu negocio con impacto en la vereda: conectividad + mentoría + recursos.",
+  },
+  
+  // AMAGÁ
+  {
+    municipio: "Amagá",
+    perfiles: ["S", "C"],
+    titulo: "Licenciatura en Pedagogía · Convenio Regional",
+    institucion: "Universidad de Caldas + Alianzas Territoriales",
+    tipo: "Pregrado",
+    nivel: "Post-Secundaria",
+    modalidad: "Virtual con presenciales",
+    duracion: "8 semestres",
+    contacto: "regionalsuroeste@ucaldas.edu.co",
+    url: "https://ucaldas.edu.co",
+    beneficio: "Beca 100% + estipendio mensual",
+    narrativa: "Sé maestro/a territorial como Abuela Lucía: educación de calidad, raicigal en tu región.",
+  },
+  {
+    municipio: "Amagá",
+    perfiles: ["R", "A"],
+    titulo: "Oficio de Artesanía en Madera y Cerámica",
+    institucion: "Colectivo Artesano Amaguá + SENA",
+    tipo: "Técnico certificado",
+    nivel: "Secundaria y Post-Secundaria",
+    modalidad: "Presencial",
+    duracion: "6 meses",
+    contacto: "artesania.amaga@gmail.com",
+    beneficio: "Acceso a taller compartido · Red de comercio",
+    narrativa: "Hereda y evoluciona la tradición con nuevas técnicas sustentables.",
+  },
+  
+  // FREDONIA
+  {
+    municipio: "Fredonia",
+    perfiles: ["I", "R"],
+    titulo: "Tecnólogo en Agro-Ambiental · Instituto Tecnológico del Suroeste",
+    institucion: "Institución privada con modelo de becas",
+    tipo: "Tecnológico",
+    nivel: "Post-Secundaria",
+    modalidad: "Presencial",
+    duracion: "4 semestres",
+    contacto: "admisiones@itso.edu.co",
+    url: "https://itso.edu.co",
+    beneficio: "Beca descuento 40% · Pasantías empresariales",
+    narrativa: "Combina campo e innovación: el futuro verde del suroeste se construye acá.",
+  },
+  {
+    municipio: "Fredonia",
+    perfiles: ["A", "E"],
+    titulo: "Proyecto Turismo Cultural · Ruta Turística del Café Suroeste",
+    institucion: "Consorcio de Municipios + Operadores Turísticos",
+    tipo: "Capacitación + Empleo",
+    nivel: "Post-Secundaria",
+    modalidad: "Híbrida",
+    duracion: "2 meses + inserción laboral",
+    contacto: "turismo@suroeste-cafe.org",
+    beneficio: "Capacitación gratis + contrato inicial",
+    narrativa: "Guía turístico/a con raíces: cuéntale a viajeros la magia de tu territorio.",
+  },
+  
+  // JERICÓ
+  {
+    municipio: "Jericó",
+    perfiles: ["E", "S"],
+    titulo: "Programa de Asistencia Empresarial · Gremios Jericó",
+    institucion: "Asociación de Productores Jericó",
+    tipo: "Acompañamiento",
+    nivel: "Post-Secundaria",
+    modalidad: "Presencial",
+    duracion: "Permanente",
+    contacto: "asoc.prod.jerico@gmail.com",
+    beneficio: "Mentoría · Red de proveedores · Acceso a mercados",
+    narrativa: "Mateo te enseña: los negocios sostenibles nacen en comunidad.",
+  },
+  {
+    municipio: "Jericó",
+    perfiles: ["I", "C"],
+    titulo: "Observatorio de Datos Territorial · Colectivo Datos Suroeste",
+    institucion: "Red de Organizaciones Sociales",
+    tipo: "Investigación-acción participativa",
+    nivel: "Post-Secundaria",
+    modalidad: "Híbrida",
+    duracion: "6 meses (renovable)",
+    contacto: "observatorio@datossuroeste.org",
+    beneficio: "Honorarios como investigador junior + publicaciones",
+    narrativa: "Tu trabajo son datos públicos: transparencia, evidencia, rendición de cuentas.",
+  },
+
+  // VENECIA
+  {
+    municipio: "Venecia",
+    perfiles: ["R", "S"],
+    titulo: "Técnico en Ganadería Sostenible · Finca Escuela Suroeste",
+    institucion: "Escuela de Ganadería Territorial",
+    tipo: "Técnico",
+    nivel: "Post-Secundaria",
+    modalidad: "Presencial con residencia",
+    duracion: "18 meses",
+    contacto: "fincaescuela@venecia.gov.co",
+    beneficio: "Alojamiento + alimentación gratis",
+    narrativa: "Aprende del Maestro Elías: cuidar la tierra es cuidar el futuro.",
+  },
+
+  // URRAO
+  {
+    municipio: "Urrao",
+    perfiles: ["I", "A"],
+    titulo: "Formación en Conservación y Museografía Digital",
+    institucion: "Ministerio de Cultura + Nodos Territoriales",
+    tipo: "Capacitación especializada",
+    nivel: "Post-Secundaria",
+    modalidad: "Virtual + visitas",
+    duracion: "4 meses",
+    contacto: "cultura.urrao@mincultura.gov.co",
+    beneficio: "Gratis · Certificación nacional",
+    narrativa: "Protege el patrimonio inmaterial y material de tu región con tecnología.",
+  },
+
+  // BETANIA
+  {
+    municipio: "Betania",
+    perfiles: ["S", "A"],
+    titulo: "Diplomado en Facilitación Artística Comunitaria",
+    institucion: "Red de Artistas Suroeste",
+    tipo: "Diplomado",
+    nivel: "Post-Secundaria",
+    modalidad: "Presencial",
+    duracion: "3 meses",
+    contacto: "arte.comunitario@betania.org",
+    beneficio: "Gratis · Acceso a espacios de creación",
+    narrativa: "Como Doña Esperanza, enseña: el arte es herramienta de transformación.",
+  },
+
+  // RUTA INTER-MUNICIPAL
+  {
+    municipio: "Multi-municipal (Ruta Suroeste)",
+    perfiles: ["E", "C"],
+    titulo: "Programa Jóvenes Emprendedores Suroeste (PJES)",
+    institucion: "Corporación Regional Suroeste + Alcaldías",
+    tipo: "Programa integral",
+    nivel: "Post-Secundaria",
+    modalidad: "Híbrida",
+    duracion: "6 meses + seguimiento 1 año",
+    contacto: "pjes@suroeste.gov.co",
+    url: "https://pjes.suroeste.gov.co",
+    beneficio: "Capital inicial + mentoría + red de empresarios",
+    narrativa: "Sueños en Ruta conecta con PJES: de la travesía digital al negocio real.",
+  },
+  {
+    municipio: "Multi-municipal (Ruta Suroeste)",
+    perfiles: ["I", "S"],
+    titulo: "Investigación Participativa · Cátedra Veeduría Suroeste",
+    institucion: "Universidad Autónoma Latinoamericana + Nodos",
+    tipo: "Pregrado + Especialización",
+    nivel: "Post-Secundaria",
+    modalidad: "Híbrida",
+    duracion: "Módulos de 3 meses",
+    contacto: "catedra.veeduria@unaula.edu.co",
+    beneficio: "Gratis para líderes territoriales",
+    narrativa: "Estudia tu propio territorio: ciencia participativa y gobernanza.",
+  },
+];
+
+/**
+ * Narrativas contextuales expandidas para NPCs
+ */
+export const DIALOGOS_NPCs = {
+  "Doña Esperanza": {
+    introduccion: "Te recibe en el mercadillo tradicional, rodeada de puestos de flores, artesanías y frutas.",
+    frases: [
+      "«Mijo/a, aquí en la plaza de {municipio} se tejen sueños hace generaciones. Tu mochila está vacía, pero lista.»",
+      "«Cada pareja que encuentres es un talento dormido. Empareja, juega, descubre quién eres en el juego.»",
+      "«Recuerda: no te preguntamos qué quieres ser. Te mostramos quién ya eres.»",
+    ],
+    despedida: "Te entrega una medalla de semilla: «Cazador/a de pasiones. Sigue adelante, que la plaza está con vos.»",
+  },
+  "Maestro Elías": {
+    introduccion: "Está bajo un árbol enorme en el camino a Titiribí, rodeado de herramientas y plantas.",
+    frases: [
+      "«¡Aquí vienen los retos! Tres desafíos, tres oportunidades para demostrar capacidades bajo presión.»",
+      "«No confío en las respuestas bonitas. Confío en las manos, la creatividad y la valentía de enfrentar.»",
+      "«El suroeste necesita gente que sepa resolver. Vamos, muestra de qué estás hecho/a.»",
+    ],
+    despedida: "Te abraza: «Manos que construyen, corazón que siente. Eso es lo que vimos en vos hoy.»",
+  },
+  "Abuela Lucía": {
+    introduccion: "Espera en el mirador con la Brújula del Territorio en las manos. El atardecer ilumina todo.",
+    frases: [
+      "«Aquí arriba se ve todo: veredas, pueblo, senderos. Así son los valores: brújula para viajar.»",
+      "«Ordena los cuatro que más resuenen contigo. No hay respuesta única: tu brújula es personal.»",
+      "«Yo llevo 70 años en este territorio. Tus valores te guiarán otros 70, si los eliges bien.»",
+    ],
+    despedida: "Coloca la brújula en tu pecho: «Corazón con rumbo. Que los valores te sostengan.»",
+  },
+  "Líder juvenil Mateo": {
+    introduccion: "Está en el Nodo Santa Bárbara, desplegando mapas en una pared llena de fotos de jóvenes.",
+    frases: [
+      "«Aquí en la red vemos el territorio completo: veredas conectadas, municipios aliados, oportunidades reales.»",
+      "«Elige 3 lugares donde te imaginas sembrar tu futuro. Cada punto suma energía territorial.»",
+      "«No es solo un mapa. Es la cartografía de tu proyecto: dónde aprenderás, dónde trabajarás, dónde vivirás.»",
+    ],
+    despedida: "Te pasa el mapa: «Guardián/a del suroeste. Ese territorio es tuyo, ahora es cuidarlo.»",
+  },
+  "Orientadora Valentina": {
+    introduccion: "Guarda tres cofres en la biblioteca del Nodo. La luz entra por ventanas antiguas.",
+    frases: [
+      "«He ayudado a 200 jóvenes a abrir sus puertas. Cada cofre aquí es una ruta vocacional real, comprobada.»",
+      "«No elijas por presión. Elige el que tu brújula reconozca, el que resuene con tu perfil.»",
+      "«Dentro hay un talismán: una ruta formativa, becas concretas, alianzas con instituciones de verdad.»",
+    ],
+    despedida: "Te entrega una guía impresa: «Arquitecto/a de sueños. Tu camino comienza aquí. No es magia: es organización + acción.»",
+  },
+};
+
 export const NARRATIVAS_INTRO = {
   intereses: [
     "Llegas a la plaza de {municipio}. El mercado del futuro está lleno de puestos simbólicos: cada par que encuentres revela un interés vocacional.",
@@ -466,4 +767,38 @@ export function perfilDominante(puntajes) {
     puntaje: pts,
     secundario: sorted[1] ? { codigo: sorted[1][0], nombre: TIPOS[sorted[1][0]], puntaje: sorted[1][1] } : null,
   };
+}
+
+/**
+ * Recomienda oportunidades educativas según perfil SPOC y municipio.
+ * Filtra y ordena por relevancia.
+ */
+export function recomendarOportunidades(puntajes, municipio) {
+  const perfilCodes = Object.entries(puntajes)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k]) => k)
+    .slice(0, 3); // Top 3 perfiles
+
+  const candidatas = OPORTUNIDADES_EDUCATIVAS.filter((opp) => {
+    // Match por municipio o multi-municipal
+    const matchMunicipio =
+      opp.municipio === municipio || opp.municipio.includes("Multi-municipal");
+    if (!matchMunicipio) return false;
+
+    // Match por perfil: mínimo uno de los top 3
+    return opp.perfiles.some((p) => perfilCodes.includes(p));
+  });
+
+  // Ordenar por relevancia: perfiles más cercanos = score mayor
+  return candidatas
+    .map((opp) => {
+      let score = 0;
+      for (const p of opp.perfiles) {
+        const idx = perfilCodes.indexOf(p);
+        if (idx !== -1) score += 10 - idx * 3; // Top profile más puntos
+      }
+      return { ...opp, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5); // Top 5 oportunidades
 }

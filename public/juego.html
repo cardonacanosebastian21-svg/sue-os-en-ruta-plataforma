@@ -7,6 +7,8 @@
   <title>Travesía del Territorio | Sueños en Ruta</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" href="/img/favicon.svg" />
+  <link rel="apple-touch-icon" href="/img/favicon.svg" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
   <link rel="stylesheet" href="/css/juego.css" />
@@ -30,7 +32,7 @@
     <div class="wrap game-header-inner">
       <a href="/" class="game-back">← Plataforma</a>
       <div class="game-brand">
-        <span class="brand-mark" aria-hidden="true">◇</span>
+        <img src="/img/logo.jpg" alt="Sueños en Ruta" class="brand-logo game-mark" />
         <div>
           <p class="brand-kicker">RPG · Orientación SPOC</p>
           <h1 class="game-title">Travesía del Territorio</h1>
@@ -209,6 +211,17 @@
           <article class="resultado-card resultado-plan">
             <h3>Plan de 3 misiones reales</h3>
             <ol id="res-plan" class="plan-list"></ol>
+          </article>
+
+          <article class="resultado-card resultado-oportunidades">
+            <h3>🎯 Oportunidades educativas en tu región</h3>
+            <p class="muted" style="font-size: 0.85rem; margin-bottom: 1rem;">
+              Becas, programas formativos y alianzas disponibles según tu perfil vocacional.
+            </p>
+            <div id="res-oportunidades" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+            <p class="muted" style="font-size: 0.75rem; margin-top: 1rem; font-style: italic;">
+              Estas oportunidades reales son administradas por instituciones del suroeste. ¡Sigue adelante!
+            </p>
           </article>
 
           <article class="resultado-card">

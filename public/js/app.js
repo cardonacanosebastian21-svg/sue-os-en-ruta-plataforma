@@ -82,6 +82,71 @@ function renderLegal(marcoLegal) {
   ul.innerHTML = marcoLegal.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
 }
 
+function renderOffers(data) {
+  const root = $("#ofertas-cards");
+  const status = $("#ofertas-status");
+  if (status) {
+    status.textContent = data?.timestamp
+      ? `Última actualización: ${new Date(data.timestamp).toLocaleString()}`
+      : "Ofertas cargadas";
+  }
+  if (!root) return;
+  const laboral = Array.isArray(data.ofertasLaborales) ? data.ofertasLaborales : [];
+  const educacional = Array.isArray(data.ofertasEducativas) ? data.ofertasEducativas : [];
+  if (!laboral.length && !educacional.length) {
+    root.innerHTML = `<p class="muted">No hay ofertas disponibles en este momento. Intenta actualizar.</p>`;
+    return;
+  }
+  root.innerHTML = `
+    <article class="card">
+      <h3>Ofertas laborales</h3>
+      ${laboral.length ? `<ul>${laboral
+        .map(
+          (item) => `
+            <li>
+              <strong>${escapeHtml(item.titulo)}</strong>
+              ${item.empresa ? `· ${escapeHtml(item.empresa)}` : ""}
+              <br />
+              <small>${escapeHtml(item.lugar || "Remoto / no especificado")}</small>
+              ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Ver detalles</a>` : ""}
+            </li>`
+        )
+        .join("")}</ul>` : `<p class="muted">No se encontraron vacantes.</p>`}
+    </article>
+    <article class="card">
+      <h3>Ofertas educativas</h3>
+      ${educacional.length ? `<ul>${educacional
+        .map(
+          (item) => `
+            <li>
+              <strong>${escapeHtml(item.nombre)}</strong>
+              ${item.tipo ? `· ${escapeHtml(item.tipo)}` : ""}
+              <br />
+              <small>${escapeHtml(item.localidad || item.pais || "Colombia")}</small>
+              ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Ver detalles</a>` : ""}
+            </li>`
+        )
+        .join("")}</ul>` : `<p class="muted">No se encontraron programas educativos.</p>`}
+    </article>
+    ${Array.isArray(data.fuentes)
+      ? `<article class="card">
+          <h3>Fuentes conectadas</h3>
+          <ul>${data.fuentes
+            .map(
+              (fuente) => `
+                <li>
+                  <strong>${escapeHtml(fuente.nombre)}</strong> · ${escapeHtml(
+                    fuente.exito ? "Conectado" : "No disponible"
+                  )}
+                  ${fuente.error ? `<div class="muted small">${escapeHtml(fuente.error)}</div>` : ""}
+                </li>`
+            )
+            .join("")}</ul>
+        </article>`
+      : ""}
+  `;
+}
+
 async function refreshListas() {
   const [perfiles, reportes] = await Promise.all([
     fetchJson("/api/perfiles"),
@@ -118,6 +183,25 @@ function renderResumenReportes(reportes) {
   const ultimo = reportes?.items?.length ? reportes.items[reportes.items.length - 1] : null;
   if (countEl) countEl.textContent = String(total);
   if (lastEl) lastEl.textContent = formatExampleText(ultimo, "Sin reportes aún");
+}
+
+async function refreshOfertas() {
+  const status = $("#ofertas-status");
+  if (status) {
+    status.textContent = "Actualizando ofertas…";
+  }
+  try {
+    const ofertas = await fetchJson("/api/ofertas");
+    renderOffers(ofertas);
+  } catch (error) {
+    const root = $("#ofertas-cards");
+    if (root) {
+      root.innerHTML = `<p class="muted">No se pudo obtener las ofertas: ${escapeHtml(error.message || "error")}</p>`;
+    }
+    if (status) {
+      status.textContent = "Error al actualizar ofertas.";
+    }
+  }
 }
 
 function setFeedback(el, text, kind) {
@@ -159,12 +243,22 @@ async function init() {
     /* silencioso en demo */
   }
 
+  try {
+    await refreshOfertas();
+  } catch {
+    /* si falla, el botón permite reintentar */
+  }
+
   $("#btn-refresh")?.addEventListener("click", async () => {
     try {
       await refreshListas();
     } catch (e) {
       alert(e.message);
     }
+  });
+
+  $("#btn-refresh-ofertas")?.addEventListener("click", async () => {
+    await refreshOfertas();
   });
 
   $("#form-perfil")?.addEventListener("submit", async (ev) => {

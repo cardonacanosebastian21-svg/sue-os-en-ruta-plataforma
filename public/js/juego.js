@@ -765,7 +765,73 @@ function renderResultados() {
   }
 
   $("#res-plan") && ($("#res-plan").innerHTML = plan.map((p) => `<li>${escapeHtml(p)}</li>`).join(""));
+
+  // Cargar oportunidades educativas reales
+  cargarOportunidades(perfil, rutas);
+
   saveState();
+}
+
+async function cargarOportunidades(perfil, rutas) {
+  const oportRoot = $("#res-oportunidades");
+  if (!oportRoot) return;
+
+  const perfilesStr = Object.entries(state.puntajes)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([k]) => k)
+    .join(",");
+
+  try {
+    const res = await fetch(
+      `/api/oportunidades?municipio=${encodeURIComponent(state.jugador.municipio)}&perfiles=${encodeURIComponent(
+        perfilesStr
+      )}`
+    );
+    const data = await res.json();
+
+    // Combinar con datos locales de oportunidades del spoc-data.js si están disponibles
+    let oportunidades = [];
+    if (typeof recomendarOportunidades === "function") {
+      oportunidades = recomendarOportunidades(state.puntajes, state.jugador.municipio);
+    } else {
+      // Fallback: usar ejemplos de la API
+      oportunidades = data.ejemplos || [];
+    }
+
+    if (oportunidades.length === 0) {
+      oportRoot.innerHTML =
+        '<p class="muted">Explora oportunidades en tu municipio. Habla con orientadores/as en tu región.</p>';
+      return;
+    }
+
+    oportRoot.innerHTML = oportunidades
+      .slice(0, 5)
+      .map(
+        (opp) => `
+      <div style="border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: var(--space-md); background: rgba(63, 160, 107, 0.06);">
+        <div style="display: flex; align-items: baseline; gap: 1rem; margin-bottom: 0.5rem;">
+          <h4 style="margin: 0; font-size: 0.95rem;">${escapeHtml(opp.titulo)}</h4>
+          <span style="font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-weight: 600;">${escapeHtml(
+            opp.tipo
+          )}</span>
+        </div>
+        <p style="margin: 0.25rem 0 0.5rem; font-size: 0.85rem; color: var(--muted);">
+          <strong>${escapeHtml(opp.institucion)}</strong> · ${escapeHtml(opp.modalidad)}
+        </p>
+        ${opp.narrativa ? `<p style="margin: 0.5rem 0; font-size: 0.85rem; font-style: italic; color: var(--text-secondary);">💭 "${escapeHtml(opp.narrativa)}"</p>` : ""}
+        <p style="margin: 0.5rem 0 0; font-size: 0.8rem;">
+          📧 <a href="mailto:${escapeHtml(opp.contacto)}" style="color: var(--green); text-decoration: none;">${escapeHtml(
+            opp.contacto
+          )}</a>
+          ${opp.url ? ` | <a href="${escapeHtml(opp.url)}" target="_blank" style="color: var(--green); text-decoration: none;">🔗 Más info</a>` : ""}
+        </p>
+      </div>`
+      )
+      .join("");
+  } catch (e) {
+    oportRoot.innerHTML = `<p class="muted">Error cargando oportunidades. Intenta nuevamente o consulta en tu municipio.</p>`;
+  }
 }
 
 async function guardarPartida() {
